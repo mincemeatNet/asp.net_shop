@@ -1,0 +1,88 @@
+﻿<!--общий шаблон, куда вставляем разные блоки-->
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+    <link href="~/css/style.css" rel="stylesheet" type="text/css">
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Автокрамниця</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Перемкнути навігацію">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" asp-controller="Home" asp-action="Index">Головна</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Cars/List">Автомобілі</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Cars/List/Electro">Електромобілі</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Cars/List/Classic">Класичні автомобілі</a>
+                        </li>
+                        @if(User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="/ShopCart/">Кошик</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Order" asp-action="History">Мої замовлення</a>
+                            </li>
+                        }
+                    </ul>
+                    <form class="d-flex">
+                        <input class="form-control me-2" type="search" placeholder="Пошук" aria-label="Пошук">
+                        <button class="btn btn-outline-success" type="submit">Пошук</button>
+                    </form>
+                    <ul class="navbar-nav auth-nav ms-3 mb-2 mb-md-0">
+                        @if(User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item auth-nav-item">
+                                <span class="navbar-text">@User.Identity.Name</span>
+                            </li>
+                            <li class="nav-item auth-nav-item">
+                                <form asp-controller="Auth" asp-action="Logout" method="post" class="auth-logout-form">
+                                    <button class="btn btn-link nav-link auth-logout-button" type="submit">Вийти</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Auth" asp-action="Login">Увійти</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Auth" asp-action="Register">Реєстрація</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container page-content">
+        @RenderBody() <!--сюда вставлям определнный шаблон-->
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p class="site-footer__top"><a href="#">Нагору</a></p>
+            <p class="site-footer__copyright">© 2017–2026 Компанія · <a href="#">Конфіденційність</a> · <a href="#">Умови</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js" integrity="sha384-b5kHyXgcpbZJO/tY9U5NssC6UJY5nqZ4E2ndAexgJKf0xEFpCjo0ieGizqPLForn" crossorigin="anonymous"></script>
+</body>
+</html>

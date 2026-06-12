@@ -1,0 +1,31 @@
+@model Car
+
+<div class="car-details">
+    <div>
+        <img class="car-details__image" src="@Model.imgCar" alt="@Model.nameCar" />
+    </div>
+
+    <div class="car-details__info">
+        <h1>@Model.nameCar</h1>
+        <p class="lead">@Model.shortDescCar</p>
+        <p>@Model.longDescCar</p>
+        <p><b>Ціна: </b>@Model.priceCar.ToString("c")</p>
+
+        @if(Model.Category != null)
+        {
+            <p><b>Категорія: </b>@Model.Category.categoryName</p>
+        }
+
+        <div class="mt-4">
+            @if(User.Identity.IsAuthenticated)
+            {
+                <a class="btn btn-warning" asp-controller="ShopCart" asp-action="addToCart" asp-route-id="@Model.id">Додати до кошика</a>
+            }
+            else
+            {
+                <a class="btn btn-warning" asp-controller="Auth" asp-action="Login">Увійти, щоб купити</a>
+            }
+            <a class="btn btn-outline-secondary" asp-controller="Cars" asp-action="List">До автомобілів</a>
+        </div>
+    </div>
+</div>

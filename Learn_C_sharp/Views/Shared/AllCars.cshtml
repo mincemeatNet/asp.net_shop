@@ -1,0 +1,22 @@
+﻿<!--шаблон карточки автомобиля-->
+@model Car
+
+<div class="col-lg-4 car-card">
+    <a class="car-card__image-link" asp-controller="Cars" asp-action="Details" asp-route-id="@Model.id">
+        <img class="img-thumbnail car-card__image" src="@Model.imgCar" alt="@Model.nameCar" />
+    </a>
+    <h2>Модель: @Model.nameCar</h2>
+    <p>@Model.longDescCar</p>
+    <p>Ціна: @Model.priceCar.ToString("c")</p>
+    <p>
+        <a class="btn btn-outline-secondary" asp-controller="Cars" asp-action="Details" asp-route-id="@Model.id">Докладніше</a>
+        @if(User.Identity.IsAuthenticated)
+        {
+            <a class="btn btn-warning" asp-controller="ShopCart" asp-action="addToCart" asp-route-id="@Model.id">Додати до кошика</a>
+        }
+        else
+        {
+            <a class="btn btn-warning" asp-controller="Auth" asp-action="Login">Увійти, щоб купити</a>
+        }
+    </p>
+</div>

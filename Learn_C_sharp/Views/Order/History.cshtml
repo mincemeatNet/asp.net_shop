@@ -1,0 +1,49 @@
+@model IEnumerable<Order>
+
+@{
+    ViewBag.Title = "Мої замовлення";
+}
+
+<h3>Мої замовлення</h3>
+
+@if(!Model.Any())
+{
+    <div class="alert alert-info mt-3">
+        У вас ще немає замовлень.
+    </div>
+}
+else
+{
+    @foreach(var order in Model)
+    {
+        <div class="alert alert-light border mt-3">
+            <div class="d-flex justify-content-between flex-wrap">
+                <div>
+                    <b>Замовлення №@order.id</b><br />
+                    <span>Дата: @order.orderTime.ToString("dd.MM.yyyy HH:mm")</span>
+                </div>
+                <div>
+                    <span>Статус: @order.paymentStatus</span>
+                </div>
+            </div>
+
+            <hr />
+
+            @if(order.OrderDetail != null && order.OrderDetail.Any())
+            {
+                <ul class="mb-0">
+                    @foreach(var detail in order.OrderDetail)
+                    {
+                        <li>
+                            @detail.car?.nameCar - @detail.price.ToString("c")
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="mb-0">Товари для цього замовлення не знайдено.</p>
+            }
+        </div>
+    }
+}
